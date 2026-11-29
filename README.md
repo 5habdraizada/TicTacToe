@@ -1,1 +1,2 @@
-v0.1.0 Project structure defined, CMake set up, raylib installed.
+v0.1.1 Matrix.c and Matrix.h defined.
+Includes Functions to clear matrix, print matrix, check winner.
