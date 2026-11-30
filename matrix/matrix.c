@@ -1,14 +1,6 @@
 #include <stdio.h>
 #include "matrix.h"
 
-int matrix_3x3(int m[N3][N3]) {
-    return 0;
-}
-
-int matrix_4x4(int m[N4][N4]) {
-    return 0;
-}
-
 //Function to clear matrix
 void clear_matrix(int rows, int cols, int m[rows][cols]) {
     for (int i = 0; i < rows; i++) {
@@ -61,6 +53,7 @@ int check_winner(int rows, int cols, int m[rows][cols]) {
             if (k == rows){
                 return m[0][0];
             }
+        }
             //top right to bottom left diagonal
             if (m[0][cols - 1] != 0) {
                 int k = 1;
@@ -69,7 +62,7 @@ int check_winner(int rows, int cols, int m[rows][cols]) {
                     return m[0][cols - 1];
                 }
             }
-        }
+
         //check for draw
         for (int i = 0; i < rows; i++)
             for (int j = 0; j < cols; j++)
