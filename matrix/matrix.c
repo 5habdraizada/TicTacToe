@@ -8,6 +8,7 @@ int matrix_3x3(int m[N3][N3]) {
 int matrix_4x4(int m[N4][N4]) {
     return 0;
 }
+
 //Function to clear matrix
 void clear_matrix(int rows, int cols, int m[rows][cols]) {
     for (int i = 0; i < rows; i++) {
@@ -16,6 +17,7 @@ void clear_matrix(int rows, int cols, int m[rows][cols]) {
         }
     }
 }
+
 //Function to print matrix
 void print_matrix(int rows, int cols, int m[rows][cols]) {
     for (int i = 0; i < rows; i++) {
@@ -25,6 +27,7 @@ void print_matrix(int rows, int cols, int m[rows][cols]) {
         printf("\n");
     }
 }
+
 //Function to check winner
 //Different checks like diagonal, column, row applied.
 int check_winner(int rows, int cols, int m[rows][cols]) {
@@ -48,6 +51,7 @@ int check_winner(int rows, int cols, int m[rows][cols]) {
             }
         }
     }
+
     //check for square board
     if (rows == cols) {
         //top left to bottom right diagonal
@@ -57,21 +61,21 @@ int check_winner(int rows, int cols, int m[rows][cols]) {
             if (k == rows){
                 return m[0][0];
             }
-        }
-        //top right to bottom left diagonal
-        if (m[0][cols - 1] != 0) {
-            int k = 1;
-            while (k < rows && m[k][cols - 1 - k] == m[0][cols - 1]) k++;
-            if (k == rows){
-                return m[0][cols - 1];
+            //top right to bottom left diagonal
+            if (m[0][cols - 1] != 0) {
+                int k = 1;
+                while (k < rows && m[k][cols - 1 - k] == m[0][cols - 1]) k++;
+                if (k == rows){
+                    return m[0][cols - 1];
+                }
             }
         }
+        //check for draw
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                if (m[i][j] == 0) {
+                    return 0;
+                }
+        return 3;
     }
-    //check for draw
-    for (int i = 0; i < rows; i++)
-        for (int j = 0; j < cols; j++)
-            if (m[i][j] == 0) {
-                return 0;
-            }
-    return 3;
 }

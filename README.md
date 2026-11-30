@@ -1,3 +1,1 @@
-v0.1.2 game.c and game.h. 
-game.c answers questions like "is this move allowed?", "who won?" and "whose turn is it?"
-
+v 0.1.3 Added UI widgets (button and board drawing)
