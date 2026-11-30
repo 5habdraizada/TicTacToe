@@ -3,6 +3,9 @@
 #include "game.h"
 #include "matrix.h"
 
+int mat3[N3][N3] = {0};
+int mat4[N4][N4] = {0};
+
 GameMode game_mode = MODE_PVP;
 int game_n = 3;
 int game_turn = 1;
