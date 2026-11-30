@@ -1,1 +1,1 @@
-v 0.1.3 Added UI widgets (button and board drawing)
+v0.1.4 First playable version, only easy mode works right now

@@ -24,6 +24,7 @@ add_executable(TicTacToe
         ui/screens.c
         game/game.h
         ui/widgets.h
+        ui/screens.h
 )
 
 target_include_directories(TicTacToe PRIVATE matrix game ui)
