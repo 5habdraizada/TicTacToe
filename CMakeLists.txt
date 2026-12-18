@@ -22,10 +22,12 @@ add_executable(TicTacToe
         game/game.c
         ui/widgets.c
         ui/screens.c
+        ai/ai.c
         game/game.h
         ui/widgets.h
         ui/screens.h
+        ai/ai.h
 )
 
-target_include_directories(TicTacToe PRIVATE matrix game ui)
+target_include_directories(TicTacToe PRIVATE matrix game ui ai)
 target_link_libraries(TicTacToe raylib)

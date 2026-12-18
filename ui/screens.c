@@ -24,7 +24,6 @@ Screen screen_mode(void) {
     if (ui_button((Rectangle){230, 80, 200, 50}, game_mode == MODE_PVC ? "> vs CPU" : "vs CPU")) {
         game_mode = MODE_PVC;
     }
-
     if (ui_button((Rectangle){20, 160, 200, 50}, game_n == 3 ? "> 3x3" : "3x3")) {
         game_n = 3;
     }
@@ -32,7 +31,19 @@ Screen screen_mode(void) {
         game_n = 4;
     }
 
-    if (ui_button((Rectangle){125, 260, 200, 60}, "Start")) {
+    if (game_mode == MODE_PVC) {
+        if (ui_button((Rectangle){20, 240, 130, 50}, game_difficulty == DIFF_EASY ? "> Easy" : "Easy")) {
+            game_difficulty = DIFF_EASY;
+        }
+        if (ui_button((Rectangle){160, 240, 130, 50}, game_difficulty == DIFF_MEDIUM ? "> Med" : "Med")) {
+            game_difficulty = DIFF_MEDIUM;
+        }
+        if (ui_button((Rectangle){300, 240, 130, 50}, game_difficulty == DIFF_HARD ? "> Hard" : "Hard")) {
+            game_difficulty = DIFF_HARD;
+        }
+    }
+
+    if (ui_button((Rectangle){125, 330, 200, 60}, "Start")) {
         game_start();
         return SCREEN_GAME;
     }

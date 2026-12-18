@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include "matrix.h"
 
+int mat3[N3][N3] = {0};
+int mat4[N4][N4] = {0};
+
 //Function to clear matrix
 void clear_matrix(int rows, int cols, int m[rows][cols]) {
     for (int i = 0; i < rows; i++) {
@@ -50,25 +53,28 @@ int check_winner(int rows, int cols, int m[rows][cols]) {
         if (m[0][0] != 0) {
             int k = 1;
             while (k < rows && m[k][k] == m[0][0]) k++;
-            if (k == rows){
+            if (k == rows) {
                 return m[0][0];
             }
         }
-            //top right to bottom left diagonal
-            if (m[0][cols - 1] != 0) {
-                int k = 1;
-                while (k < rows && m[k][cols - 1 - k] == m[0][cols - 1]) k++;
-                if (k == rows){
-                    return m[0][cols - 1];
-                }
-            }
 
-        //check for draw
-        for (int i = 0; i < rows; i++)
-            for (int j = 0; j < cols; j++)
-                if (m[i][j] == 0) {
-                    return 0;
-                }
-        return 3;
+        //top right to bottom left diagonal
+        if (m[0][cols - 1] != 0) {
+            int k = 1;
+            while (k < rows && m[k][cols - 1 - k] == m[0][cols - 1]) k++;
+            if (k == rows) {
+                return m[0][cols - 1];
+            }
+        }
     }
+
+    //check for draw
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            if (m[i][j] == 0) {
+                return 0;
+            }
+        }
+    }
+    return 3;
 }

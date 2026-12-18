@@ -2,16 +2,16 @@
 #include <time.h>
 #include "game.h"
 #include "matrix.h"
+#include "ai.h"
 
-int mat3[N3][N3] = {0};
-int mat4[N4][N4] = {0};
 
 GameMode game_mode = MODE_PVP;
 int game_n = 3;
 int game_turn = 1;
 int game_result = 0;
+Difficulty game_difficulty = DIFF_EASY;
 
-static void set_cell(int row, int col, int value) {
+void game_set_cell(int row, int col, int value) {
     if (game_n == 3) {
         mat3[row][col] = value;
     } else {
@@ -24,6 +24,14 @@ int game_cell(int row, int col) {
         return mat3[row][col];
     } else {
         return mat4[row][col];
+    }
+}
+
+int game_check(void) {
+    if (game_n == 3) {
+        return check_winner(N3, N3, mat3);
+    } else {
+        return check_winner(N4, N4, mat4);
     }
 }
 
@@ -56,13 +64,9 @@ bool game_play(int row, int col) {
         return false;
     }
 
-    set_cell(row, col, game_turn);
+    game_set_cell(row, col, game_turn);
 
-    if (game_n == 3) {
-        game_result = check_winner(N3, N3, mat3);
-    } else {
-        game_result = check_winner(N4, N4, mat4);
-    }
+    game_result = game_check();
 
     if (game_result == 0) {
         game_turn = (game_turn == 1) ? 2 : 1;
@@ -75,24 +79,8 @@ bool game_cpu_turn(void) {
 }
 
 void game_cpu_move(void) {
-    int empty_rows[N4 * N4];
-    int empty_cols[N4 * N4];
-    int count = 0;
-
-    for (int r = 0; r < game_n; r++) {
-        for (int c = 0; c < game_n; c++) {
-            if (game_cell(r, c) == 0) {
-                empty_rows[count] = r;
-                empty_cols[count] = c;
-                count++;
-            }
-        }
+    Move m = ai_best_move();
+    if (m.row >= 0) {
+        game_play(m.row, m.col);
     }
-
-    if (count == 0) {
-        return;
-    }
-
-    int pick = rand() % count;
-    game_play(empty_rows[pick], empty_cols[pick]);
 }
